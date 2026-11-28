@@ -1,0 +1,891 @@
+            <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Mayora Invites | Luxury Digital Wedding Invitations</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #130722;
+    --bg-card: #1F0D36;
+    --bg-card-2: #2A1247;
+    --gold: #F2C94C;
+    --gold-bright: #FFE07D;
+    --gold-dark: #C89B2B;
+    --text-cream: #FFF8E7;
+    --text-muted: #D8C7EB;
+    --wa-green: #25D366;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--bg-deep);
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(123, 44, 191, 0.28) 0%, transparent 45%),
+      radial-gradient(circle at 80% 45%, rgba(242, 201, 76, 0.12) 0%, transparent 50%);
+    color: var(--text-cream);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* TOP BAR */
+  .top-strip {
+    background: linear-gradient(90deg, #2B0E4A, #4A197A, #2B0E4A);
+    color: var(--gold-bright);
+    text-align: center;
+    font-size: 11px;
+    padding: 8px 12px;
+    border-bottom: 1px solid rgba(242, 201, 76, 0.35);
+    letter-spacing: 0.4px;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(19, 7, 34, 0.92);
+    backdrop-filter: blur(12px);
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(242, 201, 76, 0.25);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-star {
+    color: var(--gold);
+    font-size: 22px;
+  }
+  .brand-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold-bright);
+    line-height: 1;
+  }
+  .brand-sub {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--text-cream);
+    margin-top: 3px;
+  }
+  .nav-wa {
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+    color: #1A092E;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 9px 16px;
+    border-radius: 25px;
+    box-shadow: 0 4px 14px rgba(242, 201, 76, 0.35);
+  }
+
+  /* HERO SECTION */
+  .hero {
+    padding: 34px 18px 20px;
+    text-align: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .pill-badge {
+    display: inline-block;
+    background: rgba(242, 201, 76, 0.12);
+    border: 1px solid rgba(242, 201, 76, 0.45);
+    color: var(--gold-bright);
+    font-size: 11px;
+    padding: 6px 16px;
+    border-radius: 25px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    line-height: 1.15;
+    font-weight: 700;
+    color: var(--text-cream);
+    margin-bottom: 14px;
+  }
+  .hero h1 span {
+    color: var(--gold-bright);
+    font-style: italic;
+  }
+  .hero p {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--text-muted);
+    max-width: 540px;
+    margin: 0 auto 24px;
+  }
+  .hero-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 280px;
+    margin: 0 auto 28px;
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+    color: #160726;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 14px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(242, 201, 76, 0.32);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--gold-bright);
+    border: 1.5px solid var(--gold);
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 13px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  /* BULAWA-STYLE 3D ROTATING CARD WHEEL */
+  .wheel-showcase {
+    position: relative;
+    width: 100%;
+    height: 360px;
+    margin: 10px auto 24px;
+    perspective: 1100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .wheel-stage {
+    position: relative;
+    width: 210px;
+    height: 310px;
+    transform-style: preserve-3d;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .wheel-card {
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    border: 2px solid var(--gold);
+    background: linear-gradient(180deg, #2D124E 0%, #160728 100%);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.65), 0 0 20px rgba(242,201,76,0.22);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    backface-visibility: hidden;
+    cursor: pointer;
+  }
+  .wheel-card-art {
+    height: 62%;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .wheel-card-art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 40%, #160728 100%);
+  }
+  .wheel-card-info {
+    padding: 10px 12px 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .wheel-tag {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--gold-bright);
+    text-transform: uppercase;
+  }
+  .wheel-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #FFF;
+    margin: 3px 0 8px;
+  }
+  .wheel-mini-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: #160726;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+    text-decoration: none;
+  }
+  .wheel-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 26px;
+  }
+  .w-arrow {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    background: rgba(242, 201, 76, 0.12);
+    color: var(--gold-bright);
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .w-hint {
+    font-size: 11px;
+    color: var(--gold-bright);
+    letter-spacing: 1px;
+  }
+
+  /* STATS ROW */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    border-top: 1px solid rgba(242, 201, 76, 0.25);
+    border-bottom: 1px solid rgba(242, 201, 76, 0.25);
+    padding: 18px 8px;
+    margin-bottom: 30px;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--gold-bright);
+  }
+  .stat-lbl {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* CATALOG SECTION */
+  .catalog {
+    padding: 20px 16px 60px;
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+  .sec-head {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .sec-kicker {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold-bright);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .sec-head h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: var(--text-cream);
+    margin-bottom: 10px;
+  }
+  .sec-head p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* FILTERS */
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .f-btn {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(242, 201, 76, 0.35);
+    color: var(--text-cream);
+    padding: 8px 15px;
+    border-radius: 22px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.25s;
+  }
+  .f-btn.active {
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+    color: #160726;
+    font-weight: 700;
+    border-color: var(--gold-bright);
+  }
+  .price-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 26px;
+  }
+  .p-btn {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(242, 201, 76, 0.3);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 11.5px;
+    cursor: pointer;
+  }
+  .p-btn.active {
+    background: rgba(242, 201, 76, 0.22);
+    border-color: var(--gold-bright);
+    color: var(--gold-bright);
+    font-weight: 700;
+  }
+
+  /* 30 CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 20px;
+  }
+  .invite-card {
+    background: linear-gradient(180deg, #25103F 0%, #18092B 100%);
+    border: 1.5px solid rgba(242, 201, 76, 0.35);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    display: flex;
+    flex-direction: column;
+  }
+  .invite-card.featured-card {
+    border: 2px solid var(--gold-bright);
+    box-shadow: 0 14px 36px rgba(242, 201, 76, 0.22);
+  }
+  .card-preview-box {
+    position: relative;
+    height: 250px;
+    margin: 12px 12px 0;
+    border-radius: 16px;
+    border: 1px solid rgba(242, 201, 76, 0.3);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    background-size: cover;
+    background-position: center;
+  }
+  .card-preview-box.has-art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(19,7,34,0.22) 0%, rgba(19,7,34,0.78) 100%);
+  }
+  .card-preview-content {
+    position: relative;
+    z-index: 2;
+  }
+  .badge-code {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 3;
+    background: rgba(19, 7, 34, 0.85);
+    color: var(--text-cream);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(242, 201, 76, 0.35);
+  }
+  .badge-price {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+    color: #160726;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 14px;
+  }
+  .badge-live {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    z-index: 3;
+    background: #16A34A;
+    color: #FFF;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+  }
+  .card-body {
+    padding: 16px 16px 18px;
+  }
+  .card-cat {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold-bright);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #FFF;
+    margin-bottom: 14px;
+  }
+  .card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .btn-demo {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--gold);
+    color: var(--gold-bright);
+    padding: 10px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn-try {
+    background: rgba(242, 201, 76, 0.16);
+    border: 1px solid var(--gold-bright);
+    color: #FFF8E7;
+    padding: 10px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+  }
+  .btn-order-full {
+    grid-column: span 2;
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+    color: #160726;
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 11px;
+    border-radius: 12px;
+    text-align: center;
+    text-decoration: none;
+    margin-top: 2px;
+  }
+
+  /* TRY YOUR NAME MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 3, 20, 0.85);
+    backdrop-filter: blur(6px);
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: linear-gradient(180deg, #2A1247 0%, #170829 100%);
+    border: 2px solid var(--gold-bright);
+    border-radius: 24px;
+    padding: 26px 20px;
+    width: 100%;
+    max-width: 390px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+  }
+  .modal-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: none;
+    border: none;
+    color: var(--gold-bright);
+    font-size: 22px;
+    cursor: pointer;
+  }
+  .modal-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    color: var(--gold-bright);
+    margin-bottom: 6px;
+  }
+  .modal-box p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+  .modal-input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--gold);
+    background: rgba(255,255,255,0.08);
+    color: #FFF;
+    font-size: 14px;
+    outline: none;
+  }
+  .modal-input::placeholder { color: #BBA6D1; }
+
+  /* FLOATING WHATSAPP */
+  .float-wa {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 500;
+    background: var(--wa-green);
+    color: #FFF;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 12px 18px;
+    border-radius: 30px;
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 36px 18px 80px;
+    border-top: 1px solid rgba(242, 201, 76, 0.25);
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-strip">
+  ✨ Luxury Custom Digital Wedding Invites • Delivered in 24 Hours • WhatsApp: +91 9106742035
+</div>
+
+<header>
+  <div class="brand">
+    <span class="brand-star">✦</span>
+    <div>
+      <div class="brand-name">MAYORA</div>
+      <div class="brand-sub">INVITES</div>
+    </div>
+  </div>
+  <a class="nav-wa" href="https://wa.me/919106742035?text=Hi%20Mayora%20Invites!%20I%20want%20to%20order%20a%20digital%20wedding%20invitation." target="_blank">WhatsApp Us</a>
+</header>
+
+<section class="hero">
+  <div class="pill-badge">✦ Bespoke Indian Wedding Websites &amp; E-Invites</div>
+  <h1>Turn Your Wedding Story Into A <span>Royal Digital Experience</span></h1>
+  <p>Handcrafted animated invitations with soulful music, Google Maps venue navigation, RSVP tracking, and custom couple illustrations—made to share effortlessly on WhatsApp.</p>
+
+  <div class="hero-btns">
+    <a href="#templates" class="btn-gold">Explore 30+ Designs</a>
+    <a href="https://aarav-aanya-invite-1.vercel.app" target="_blank" class="btn-outline">View Live Sample ↗</a>
+  </div>
+
+  <!-- BULAWA-STYLE 3D ROTATING CARD WHEEL -->
+  <div class="wheel-showcase" id="wheel-touch">
+    <div class="wheel-stage" id="wheel-stage"></div>
+  </div>
+  <div class="wheel-controls">
+    <button class="w-arrow" onclick="rotateWheel(-1)">❮</button>
+    <span class="w-hint">↻ SWIPE OR TAP TO ROTATE CARDS</span>
+    <button class="w-arrow" onclick="rotateWheel(1)">❯</button>
+  </div>
+
+  <div class="stats-row">
+    <div>
+      <div class="stat-num">30+</div>
+      <div class="stat-lbl">Royal Themes</div>
+    </div>
+    <div>
+      <div class="stat-num">₹999</div>
+      <div class="stat-lbl">Starting Price</div>
+    </div>
+    <div>
+      <div class="stat-num">24 Hrs</div>
+      <div class="stat-lbl">Express Delivery</div>
+    </div>
+  </div>
+</section>
+
+<section class="catalog" id="templates">
+  <div class="sec-head">
+    <div class="sec-kicker">CURATED COLLECTION</div>
+    <h2>Signature Wedding Invite Templates</h2>
+    <p>Select a theme that matches your celebration. Every design is fully customized with your names, photos, events, and music.</p>
+  </div>
+
+  <!-- CATEGORY FILTERS -->
+  <div class="filter-group" id="cat-filters">
+    <button class="f-btn active" data-cat="all">All Designs (30)</button>
+    <button class="f-btn" data-cat="Vrindavan & Divine">Vrindavan &amp; Divine</button>
+    <button class="f-btn" data-cat="Royal Palace">Royal Palace</button>
+    <button class="f-btn" data-cat="Floral & Pastel">Floral &amp; Pastel</button>
+    <button class="f-btn" data-cat="Modern Luxury">Modern Luxury</button>
+    <button class="f-btn" data-cat="Nikah & Walima">Nikah &amp; Walima</button>
+    <button class="f-btn" data-cat="Save The Date">Save The Date</button>
+  </div>
+
+  <!-- BUDGET FILTERS -->
+  <div class="price-row" id="price-filters">
+    <span style="font-size:12px; color:#D8C7EB; margin-right:4px;">Filter by Budget:</span>
+    <button class="p-btn active" data-price="all">All Prices</button>
+    <button class="p-btn" data-price="999">₹999</button>
+    <button class="p-btn" data-price="1999">₹1,999</button>
+    <button class="p-btn" data-price="2499">₹2,499</button>
+    <button class="p-btn" data-price="3999">₹3,999</button>
+    <button class="p-btn" data-price="4999">₹4,999</button>
+    <button class="p-btn" data-price="6999">₹6,999</button>
+    <button class="p-btn" data-price="9999">₹9,999</button>
+  </div>
+
+  <!-- TEMPLATES GRID -->
+  <div class="cards-grid" id="cards-grid"></div>
+</section>
+
+<!-- TRY WITH YOUR NAME POPUP MODAL -->
+<div class="modal-overlay" id="try-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeTryModal()">✕</button>
+    <h3>Try With Your Names ✨</h3>
+    <p id="modal-theme-label">Preview how your names will look on this royal invite!</p>
+    <input type="text" class="modal-input" id="input-groom" placeholder="Enter Groom's Name (e.g. Rohan)" />
+    <input type="text" class="modal-input" id="input-bride" placeholder="Enter Bride's Name (e.g. Priya)" />
+    <button class="btn-gold" style="width:100%;" onclick="launchCustomDemo()">Open Live Card With Our Names ↗</button>
+  </div>
+</div>
+
+<a class="float-wa" href="https://wa.me/919106742035?text=Hi%20Mayora%20Invites!%20I%20want%20to%20book%20a%20wedding%20invite." target="_blank">
+  💬 Order on WhatsApp
+</a>
+
+<footer>
+  <div style="font-family:'Cinzel Decorative',serif; font-size:20px; color:var(--gold-bright); margin-bottom:6px;">MAYORA INVITES</div>
+  <div>Bespoke Digital Wedding Invitations • Surat, India</div>
+  <div style="margin-top:6px;">WhatsApp: +91 9106742035</div>
+</footer>
+
+<script>
+  const WA_NUMBER = "919106742035";
+
+  // =========================================================================
+  // भविष्य में नए कार्ड जोड़ने के लिए बस नीचे दी गई लिस्ट में demoUrl बदलें!
+  // =========================================================================
+  const TEMPLATES = [
+    {
+      id: "MI-01",
+      title: "Vrindavan Divine — Aarav & Ananya",
+      category: "Vrindavan & Divine",
+      price: 999,
+      icon: "🪷",
+      // पहले कार्ड का असली वृंदावन आर्टवर्क प्रीव्यू:
+      previewImg: "https://aarav-aanya-invite-1.vercel.app/IMG-20261127-WA0004.jpg",
+      demoUrl: "https://aarav-aanya-invite-1.vercel.app",
+      live: true
+    },
+    { id: "MI-02", title: "Radha-Krishna Rasleela", category: "Vrindavan & Divine", price: 999, icon: "🦚", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-03", title: "Shubh Vivah Marigold", category: "Floral & Pastel", price: 999, icon: "🌼", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-04", title: "Minimal Ivory Save The Date", category: "Save The Date", price: 999, icon: "💌", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-05", title: "Noor-E-Nikah Emerald", category: "Nikah & Walima", price: 999, icon: "🌙", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-06", title: "Udaipur Pichwai Palace", category: "Royal Palace", price: 1999, icon: "🏰", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-07", title: "Blush Rose Garden", category: "Floral & Pastel", price: 1999, icon: "🌸", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-08", title: "Tirupati Temple Bells", category: "Vrindavan & Divine", price: 1999, icon: "🛕", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-09", title: "Velvet Gold Monogram", category: "Modern Luxury", price: 1999, icon: "✨", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-10", title: "Royal Walima Jharokha", category: "Nikah & Walima", price: 2499, icon: "🕌", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-11", title: "Jaipur Heritage Darbar", category: "Royal Palace", price: 2499, icon: "👑", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-12", title: "Lotus Pond Watercolor", category: "Floral & Pastel", price: 2499, icon: "🪷", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-13", title: "Shrinathji Haveli Utsav", category: "Vrindavan & Divine", price: 2499, icon: "🪔", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-14", title: "Cinematic Save The Date", category: "Save The Date", price: 2499, icon: "🎬", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-15", title: "Midnight Sapphire Luxe", category: "Modern Luxury", price: 3999, icon: "💎", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-16", title: "Jodhpur Mehrangarh Royal", category: "Royal Palace", price: 3999, icon: "🏯", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-17", title: "Peacock Courtyard Saga", category: "Vrindavan & Divine", price: 3999, icon: "🦚", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-18", title: "Pastel Magnolia & Pearl", category: "Floral & Pastel", price: 3999, icon: "🌷", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-19", title: "Mughal Garden Nikah", category: "Nikah & Walima", price: 4999, icon: "🌿", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-20", title: "Custom Couple Caricature", category: "Modern Luxury", price: 4999, icon: "🎨", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-21", title: "Gokul Yamuna Ghat Edition", category: "Vrindavan & Divine", price: 4999, icon: "🪈", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-22", title: "Bikaner Haveli Courtyard", category: "Royal Palace", price: 4999, icon: "🕌", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-23", title: "Enchanted Cherry Blossom", category: "Floral & Pastel", price: 6999, icon: "🌺", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-24", title: "3D Envelope & Wax Seal", category: "Modern Luxury", price: 6999, icon: "✉️", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-25", title: "Royal Baraat Illustrated", category: "Royal Palace", price: 6999, icon: "🐘", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-26", title: "Animated Love Story Card", category: "Save The Date", price: 6999, icon: "💑", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-27", title: "Bespoke Hand-Painted Suite", category: "Vrindavan & Divine", price: 9999, icon: "🖌️", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-28", title: "The Maharani Couture Experience", category: "Royal Palace", price: 9999, icon: "👑", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-29", title: "Custom 3D Palace Walkthrough", category: "Modern Luxury", price: 9999, icon: "🏛️", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false },
+    { id: "MI-30", title: "Divine Vrindavan Animated Film + Site", category: "Vrindavan & Divine", price: 9999, icon: "🦚", previewImg: "", demoUrl: "https://aarav-aanya-invite-1.vercel.app", live: false }
+  ];
+
+  // =========================================================================
+  // 1. BULAWA-STYLE 3D ROTATING WHEEL LOGIC
+  // =========================================================================
+  const wheelCardsData = [
+    { title: "Vrindavan Divine", tag: "MI-01 • ₹999", img: "https://aarav-aanya-invite-1.vercel.app/IMG-20261127-WA0004.jpg", icon: "🪷", url: "https://aarav-aanya-invite-1.vercel.app" },
+    { title: "Udaipur Palace", tag: "MI-06 • ₹1,999", img: "", icon: "🏰", url: "#templates" },
+    { title: "Radha-Krishna", tag: "MI-02 • ₹999", img: "", icon: "🦚", url: "#templates" },
+    { title: "Blush Rose Garden", tag: "MI-07 • ₹1,999", img: "", icon: "🌸", url: "#templates" },
+    { title: "Royal Baraat", tag: "MI-25 • ₹6,999", img: "", icon: "🐘", url: "#templates" },
+    { title: "Noor-E-Nikah", tag: "MI-05 • ₹999", img: "", icon: "🌙", url: "#templates" }
+  ];
+
+  const wheelStage = document.getElementById("wheel-stage");
+  let wheelAngle = 0;
+  const totalWheel = wheelCardsData.length;
+  const stepAngle = 360 / totalWheel;
+
+  wheelCardsData.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "wheel-card";
+    card.style.transform = `rotateY(${idx * stepAngle}deg) translateZ(235px)`;
+    const bgStyle = item.img
+      ? `background-image: url('${item.img}');`
+      : `background: radial-gradient(circle, #4A1B7A, #1B0933);`;
+    card.innerHTML = `
+      <div class="wheel-card-art" style="${bgStyle}">
+        ${item.img ? "" : `<span style="font-size:48px; z-index:2;">${item.icon}</span>`}
+      </div>
+      <div class="wheel-card-info">
+        <div class="wheel-tag">${item.tag}</div>
+        <div class="wheel-title">${item.title}</div>
+        <a href="${item.url}" ${item.url.startsWith('http') ? 'target="_blank"' : ''} class="wheel-mini-btn">View Card ↗</a>
+      </div>
+    `;
+    wheelStage.appendChild(card);
+  });
+
+  function rotateWheel(dir) {
+    wheelAngle -= dir * stepAngle;
+    wheelStage.style.transform = `rotateY(${wheelAngle}deg)`;
+  }
+
+  // Auto-rotate every 3 seconds
+  let autoSpin = setInterval(() => rotateWheel(1), 3000);
+
+  // Touch Swipe Support on Mobile
+  let startX = 0;
+  const wheelTouch = document.getElementById("wheel-touch");
+  wheelTouch.addEventListener("touchstart", e => {
+    startX = e.touches[0].clientX;
+    clearInterval(autoSpin);
+  }, { passive: true });
+  wheelTouch.addEventListener("touchend", e => {
+    const diff = e.changedTouches[0].clientX - startX;
+    if (Math.abs(diff) > 30) rotateWheel(diff < 0 ? 1 : -1);
+    autoSpin = setInterval(() => rotateWheel(1), 3000);
+  });
+
+  // =========================================================================
+  // 2. RENDER 30 CARDS WITH FILTERS & "TRY WITH YOUR NAME"
+  // =========================================================================
+  let activeCat = "all";
+  let activePrice = "all";
+  let selectedDemoUrl = "https://aarav-aanya-invite-1.vercel.app";
+
+  function renderCards() {
+    const grid = document.getElementById("cards-grid");
+    grid.innerHTML = "";
+
+    const filtered = TEMPLATES.filter(t => {
+      const catOk = activeCat === "all" || t.category === activeCat;
+      const priceOk = activePrice === "all" || String(t.price) === activePrice;
+      return catOk && priceOk;
+    });
+
+    filtered.forEach(t => {
+      const waMsg = encodeURIComponent(`Hi Mayora Invites! I want to order design *${t.id} (${t.title})* priced at ₹${t.price}.`);
+      const hasImg = Boolean(t.previewImg);
+      const previewStyle = hasImg
+        ? `background-image: url('${t.previewImg}');`
+        : `background: radial-gradient(circle at top, #36165C, #19082E);`;
+
+      const card = document.createElement("div");
+      card.className = `invite-card ${t.live ? 'featured-card' : ''}`;
+      card.innerHTML = `
+        <div class="card-preview-box ${hasImg ? 'has-art' : ''}" style="${previewStyle}">
+          <span class="badge-code">${t.id}</span>
+          <span class="badge-price">₹${t.price.toLocaleString('en-IN')}</span>
+          ${t.live ? `<span class="badge-live">● LIVE DEMO READY</span>` : ""}
+          <div class="card-preview-content">
+            ${hasImg ? "" : `<div style="font-size:38px; margin-bottom:8px;">${t.icon}</div>`}
+            <div style="font-family:'Cormorant Garamond',serif; font-size:21px; font-weight:700; color:#FFE07D; text-shadow:0 2px 8px rgba(0,0,0,0.8);">${t.title}</div>
+            <div style="font-size:10px; letter-spacing:2px; color:#FFF8E7; margin-top:4px;">${t.category.toUpperCase()}</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">${t.category}</div>
+          <div class="card-title">${t.title}</div>
+          <div class="card-actions">
+            <a class="btn-demo" href="${t.demoUrl}" target="_blank">Live Demo ↗</a>
+            <button class="btn-try" onclick="openTryModal('${t.title.replace(/'/g, "\\'")}', '${t.demoUrl}')">Try Your Name ✨</button>
+            <a class="btn-order-full" href="https://wa.me/${WA_NUMBER}?text=${waMsg}" target="_blank">Order on WhatsApp</a>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  document.querySelectorAll("#cat-filters .f-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#cat-filters .f-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCat = btn.dataset.cat;
+      renderCards();
+    });
+  });
+
+  document.querySelectorAll("#price-filters .p-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#price-filters .p-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activePrice = btn.dataset.price;
+      renderCards();
+    });
+  });
+
+  // =========================================================================
+  // 3. TRY WITH YOUR NAME MODAL FUNCTIONS
+  // =========================================================================
+  function openTryModal(title, url) {
+    selectedDemoUrl = url;
+    document.getElementById("modal-theme-label").innerText = `Theme: ${title} — Enter your names below:`;
+    document.getElementById("try-modal").classList.add("open");
+  }
+
+  function closeTryModal() {
+    document.getElementById("try-modal").classList.remove("open");
+  }
+
+  function launchCustomDemo() {
+    const g = document.getElementById("input-groom").value.trim() || "Rohan";
+    const b = document.getElementById("input-bride").value.trim() || "Priya";
+    const finalUrl = `${selectedDemoUrl}?groom=${encodeURIComponent(g)}&bride=${encodeURIComponent(b)}`;
+    window.open(finalUrl, "_blank");
+    closeTryModal();
+  }
+
+  renderCards();
+</script>
+</body>
+</html>
